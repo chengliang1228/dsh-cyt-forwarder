@@ -1,0 +1,26 @@
+{
+  "name": "dsh-yangshan-forwarder",
+  "version": "0.2.0",
+  "description": "辰运通货代工作台 DSH 插件：本地托管辰运通后端，数据本机存储，AI 默认走 dsh-our-free-model 免费网关。",
+  "main": "lib/index.js",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./icon": "./assets/icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "backend",
+    "dsh-plugin.json",
+    "README.md"
+  ],
+  "dsh": {
+    "plugin": true
+  }
+}

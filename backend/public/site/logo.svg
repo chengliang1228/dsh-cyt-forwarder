@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="辰运通 ChenyunTong">
+  <rect width="128" height="128" rx="26" fill="#0b5fff"/>
+  <path d="M22 84c10 0 10-12 20-12s10 12 20 12 10-12 20-12 10 12 20 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+  <path d="M30 56h68l-8-18H38z" fill="#ffffff"/>
+  <path d="M45 38V26h38v12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M52 46h24M52 54h24" stroke="#0b5fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

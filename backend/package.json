@@ -1,0 +1,22 @@
+{
+  "name": "yangshan-forwarder-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "港口货代 App 云端后端：多端实时同步 + 实时运价 Provider",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "agent-worker": "node agent-worker.js",
+    "test": "node run-tests.js",
+    "test:smoke": "node --test ../tests/smoke.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.18.0"
+  }
+}

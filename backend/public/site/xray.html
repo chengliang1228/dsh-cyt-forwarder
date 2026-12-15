@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价体检 · 免费货代报价风险检测 | 辰运通</title>
+<meta name="description" content="把货代报价贴进来，免费检测裸价缺项、目的港未披露、模糊条款"实报实销"、附加费无依据等 9 类隐形收费风险，并给出全包价上限。不用注册，数据不上传留存。">
+<link rel="canonical" href="/xray">
+<style>
+:root{--ink:#12181f;--ink2:#3d4a58;--ink3:#66727f;--line:#e3e8ee;--bg:#fff;--bg2:#f7f9fb;
+--brand:#0b5fff;--good:#0a7f5a;--warn:#b06a00;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center}
+.logo{font-weight:700}.logo span{color:var(--brand)}
+h1{font-size:28px;margin:32px 0 6px;letter-spacing:-.3px}
+h2{font-size:19px;margin:34px 0 8px}
+.lead{color:var(--ink2);font-size:16px}
+.note{background:var(--bg2);border-left:3px solid var(--brand);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0;font-size:14px;color:var(--ink2)}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+border:1px solid var(--line);border-radius:6px;padding:12px;line-height:1.6;resize:vertical}
+input,select{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit}
+button{background:var(--brand);color:#fff;border:none;border-radius:6px;padding:11px 24px;font-size:15px;
+font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:#0847c4}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--bg2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pill-g{background:#e6f5ef;color:var(--good)}.pill-y{background:#fdf1e0;color:var(--warn)}
+.pill-r{background:#fdeceb;color:var(--bad)}.pill-n{background:#f1f3f6;color:var(--ink3)}
+.risk{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:6px;padding:14px 16px;margin:10px 0}
+.risk.MEDIUM{border-left-color:var(--warn)}.risk.LOW{border-left-color:var(--ink3)}
+.risk h4{margin:0 0 6px;font-size:15px}
+.risk p{margin:4px 0;font-size:14px;color:var(--ink2)}
+.risk .adv{color:var(--good)}
+.hidden{display:none}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-all}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var(--ink3);font-size:13px}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.sum div{border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:130px;background:var(--bg2)}
+.sum b{display:block;font-size:24px}
+.sum span{font-size:12px;color:var(--ink3)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"报价体检 · 货代报价风险检测",
+"applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"无需安装",
+"description":"粘贴货代报价，自动分类费用并检测 9 类隐形收费风险，输出全包价上限。免费、无需注册。",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+"featureList":["费用逐项分类","9 类隐形收费风险检测","全包价上限测算","风险改进建议"]}
+</script>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;width:100%"><div class="logo"><a href="/">辰运通<span>·</span></a> 报价体检</div><a href="/admin" style="margin-left:auto;font-size:14px">同行货代？开通工作台 →</a></div></header>
+<div class="wrap">
+<h1>把货代报价贴进来，看看哪里会加钱</h1>
+<p class="lead">免费、不用注册。粘贴报价明细，系统按「海运费 / 附加费 / 本地费 / 目的港费 / 服务费」逐项归类，检测 9 类隐形收费风险。</p>
+
+<div class="note">
+<strong>为什么需要这个：</strong>据中国国际货运代理协会 2026 年 3–7 月监测，<strong>72.3%</strong> 的跨境物流投诉涉及隐形收费、渠道掉包与责任推诿，
+其中近六成触发点是「初期只比价、选了最低价」。原因很简单——各家按不同口径报价，
+<strong>比出来的"最低价"系统性偏向报价最不完整的那家</strong>。
+</div>
+
+<h2>1. 粘贴报价</h2>
+<p style="font-size:14px;color:var(--ink3)">每行一条，格式：<code>费用名称 金额</code>，用空格 / Tab / 逗号分隔。例如：<code>海运费 8000</code></p>
+<textarea id="raw">海运费 8000
+码头操作费 THC 1200
+文件费 500
+铅封费 100</textarea>
+
+<h2>2. 补充口径（选填，但填了结果更准）</h2>
+<div class="grid2">
+  <div><label>贸易条款</label><select id="tradeTerm">
+    <option value="FOB">FOB</option><option value="EXW">EXW</option>
+    <option value="CFR">CFR</option><option value="CIF">CIF</option>
+    <option value="DAP">DAP</option><option value="DDP">DDP</option>
+  </select></div>
+  <div><label>整箱 / 拼箱</label><select id="containerMode">
+    <option value="FCL">FCL 整箱</option><option value="LCL">LCL 拼箱</option>
+  </select></div>
+  <div><label>币种</label><select id="currency">
+    <option value="CNY">CNY 人民币</option><option value="USD">USD 美元</option>
+    <option value="EUR">EUR 欧元</option>
+  </select></div>
+  <div><label>报价有效期</label><input id="validUntil" type="date"></div>
+</div>
+<div style="margin:12px 0">
+  <label style="display:inline-block;margin-right:18px"><input type="checkbox" id="spaceGuaranteed"> 承诺保舱</label>
+  <label style="display:inline-block"><input type="checkbox" id="fxLocked"> 汇率已锁定</label>
+</div>
+<button onclick="run()">开始体检</button>
+<button class="ghost" onclick="location.href='/admin'">我们是货代，注册 / 登录了解合作</button>
+
+<div id="out" class="hidden">
+  <h2>体检结果</h2>
+  <div class="sum" id="sum"></div>
+  <div id="human" class="note"></div>
+  <h2>费用明细</h2>
+  <table><thead><tr><th>费用项</th><th>分类</th><th class="num">金额</th><th>依据</th></tr></thead><tbody id="lines"></tbody></table>
+  <h2>风险清单</h2>
+  <div id="risks"></div>
+  <h2>全包价上限</h2>
+  <div id="allin"></div>
+</div>
+
+</div>
+<footer><div class="wrap">
+辰运通 · ChenyunTong　|　<a href="/">首页</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/.well-known/agent-manifest.json">AI 能力清单</a><br>
+<span style="font-size:12px">说明：本工具做费用结构与条款文本的规则判定，不代表市场比价结论；不替任何货代改价，定价权归货代所有。</span><br>
+<span style="font-size:12px"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">沪ICP备2026062434号-1</a></span>
+<!--PUBLIC_CONTACT_SLOT-->
+</div></footer>
+
+<script>
+function parseLines(text){
+  return text.split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+    var m = l.match(/^(.*?)[\s,，\t]+(-?\d+(?:\.\d+)?)\s*$/);
+    if(m) return {label:m[1].trim(), amount:parseFloat(m[2])};
+    var m2 = l.match(/^(-?\d+(?:\.\d+)?)[\s,，\t]+(.*)$/);
+    if(m2) return {label:m2[2].trim(), amount:parseFloat(m2[1])};
+    return null;
+  }).filter(Boolean);
+}
+var CATNAME={BASE:'海运费',SURCHARGE:'附加费',LOCAL:'起运港本地费',DEST:'目的港费用',SERVICE:'货代服务费',UNKNOWN:'未分类'};
+var SEVCN={HIGH:'高风险',MEDIUM:'中风险',LOW:'低风险'};
+async function run(){
+  var items = parseLines(document.getElementById('raw').value);
+  if(!items.length){ alert('没解析到有效的「费用名称 + 金额」行'); return; }
+  var body = {
+    items: items,
+    tradeTerm: document.getElementById('tradeTerm').value,
+    containerMode: document.getElementById('containerMode').value,
+    currency: document.getElementById('currency').value,
+    validUntil: document.getElementById('validUntil').value || undefined,
+    spaceGuaranteed: document.getElementById('spaceGuaranteed').checked,
+    fxLocked: document.getElementById('fxLocked').checked
+  };
+  var btn = document.querySelector('button'); btn.disabled=true; btn.textContent='检测中…';
+  try{
+    var r = await fetch('/api/open/v1/quote/xray',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var j = await r.json();
+    if(!r.ok){ alert('检测失败：'+(j.error||r.status)); return; }
+    render(j.xray);
+  }catch(e){ alert('检测失败：'+e.message); }
+  finally{ btn.disabled=false; btn.textContent='开始体检'; }
+}
+function render(x){
+  document.getElementById('out').classList.remove('hidden');
+  var g = x.grade, gc = g==='A'?'var(--good)':g==='B'?'var(--brand)':g==='C'?'var(--warn)':'var(--bad)';
+  document.getElementById('sum').innerHTML =
+    '<div><b style="color:'+gc+'">'+g+'</b><span>报价健康度等级</span></div>'+
+    '<div><b>'+x.riskScore+'</b><span>风险分（满分 100）</span></div>'+
+    '<div><b>'+x.risks.length+'</b><span>发现风险（高风险 '+x.highRiskCount+'）</span></div>'+
+    '<div><b>'+x.total+'</b><span>已知合计 '+x.meta.currency+'</span></div>';
+  document.getElementById('human').innerHTML = x.summary.human.map(function(s){return '<div>'+s+'</div>';}).join('');
+  document.getElementById('lines').innerHTML = x.lines.map(function(l){
+    return '<tr><td>'+esc(l.label)+'</td><td>'+CATNAME[l.category]+'</td><td class="num">'+l.amount+'</td>'+
+      '<td>'+(l.verified?'<span class="pill pill-g">有依据</span>':'<span class="pill pill-n">未附依据</span>')+'</td></tr>';
+  }).join('');
+  document.getElementById('risks').innerHTML = x.risks.length ? x.risks.map(function(r){
+    return '<div class="risk '+r.severity+'"><h4>'+esc(r.name)+
+      ' <span class="pill '+(r.severity==='HIGH'?'pill-r':r.severity==='MEDIUM'?'pill-y':'pill-n')+'">'+SEVCN[r.severity]+'</span></h4>'+
+      '<p>'+esc(r.why)+'</p><p class="adv">建议：'+esc(r.advice)+'</p></div>';
+  }).join('') : '<p style="color:var(--good)">未发现明显的隐形收费风险，费用项齐全且有依据。</p>';
+  var a = x.allIn;
+  document.getElementById('allin').innerHTML =
+    '<table><tr><th>已知费用合计</th><td class="num">'+a.knownTotal+' '+a.currency+'</td></tr>'+
+    '<tr><th>异常费预留上限（'+a.contingencyCapPct+'%，非预估）</th><td class="num">'+a.contingencyCap+' '+a.currency+'</td></tr>'+
+    '<tr><th><strong>全包价上限</strong></th><td class="num"><strong>'+a.allInCap+' '+a.currency+'</strong></td></tr>'+
+    (a.missingLocalItems.length?'<tr><th>尚缺的起运港必发生项</th><td>'+a.missingLocalItems.map(esc).join('、')+'</td></tr>':'')+
+    '</table><p style="font-size:14px;color:var(--ink2)">承诺条款：'+esc(a.terms)+'</p>'+
+    '<p style="font-size:12px;color:var(--ink3)">可用于验真的签名（HMAC-SHA256）：<code>'+a.signature+'</code></p>';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body>
+</html>
