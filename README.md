@@ -17,9 +17,12 @@ dsh plugin --profile web add dsh-yangshan-forwarder
 
 ### 方式 B：直接装 GitHub 仓库（未收录前即可用）
 
+> 注意：下面命令里的仓库地址是占位，推送到你的 GitHub 仓库后按实际 owner 替换。
+
 ```bash
 dsh plugin --profile web add dsh-our-free-model
-dsh plugin --profile web add github:chengliang/dsh-yangshan-forwarder
+# 把 <你的 GitHub 用户名> 换成实际仓库 owner（仓库推上去之后才可用）
+dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-yangshan-forwarder
 ```
 
 - 装完重启 DSH，插件会自动启动后端并打开工作台；装完不想重启可用市场的「热挂载」（本插件 `cordis.patch.yml` 是纯 insert 行，可热挂）。
