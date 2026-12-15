@@ -3,7 +3,9 @@
 把辰运通后端（订单/询价/财务/单证/AI 数字员工/HS 分类）作为 DSH 本地插件托管：
 插件加载时以子进程启动 backend，数据落在你本机，AI 默认走 dsh-our-free-model 的免费模型网关零成本调用。
 
-## 安装（推荐免费、开箱即用）
+## 安装
+
+### 方式 A：市场 / npm（收录后）
 
 ```bash
 # 1) 先装免费模型插件（提供本机网关 127.0.0.1:18326 与「推荐免费组」）
@@ -13,21 +15,35 @@ dsh plugin --profile web add dsh-our-free-model
 dsh plugin --profile web add dsh-yangshan-forwarder
 ```
 
-- 第二步若市场未收录本插件：解压 `dsh-yangshan-forwarder-plugin.zip`，把 `dsh-yangshan-forwarder/` 放进你的 profile `node_modules/`，并在该 profile 的 `package.json` 里把 `dsh-yangshan-forwarder` 加入 `dsh.profile.bundles` 数组，然后重启 DSH。
+### 方式 B：直接装 GitHub 仓库（未收录前即可用）
+
+```bash
+dsh plugin --profile web add dsh-our-free-model
+dsh plugin --profile web add github:chengliang/dsh-yangshan-forwarder
+```
+
+- 装完重启 DSH，插件会自动启动后端并打开工作台；装完不想重启可用市场的「热挂载」（本插件 `cordis.patch.yml` 是纯 insert 行，可热挂）。
 - 只装辰运通也能打开用：未装免费模型插件时，AI 自动降级为官方直连（需自备 `DEEPSEEK_API_KEY` 环境变量）或不可用，其余功能不受影响。
 - 市场机制没有「依赖插件连带安装」字段，所以是「免费模型 → 辰运通」两次安装；辰运通对免费模型只是运行时软依赖（读其 settings 与网关）。
 
 ## 首次打开
 
 - 插件自动启动后端并在浏览器打开 `http://127.0.0.1:3100/admin/`（端口被占用时顺延 +1..+10，实际端口见插件日志）。
+- 后端只监听 `127.0.0.1`，同局域网其他机器访问不到（这是本地工作台，不是公网服务）。
 - 空库首次启动时后端自动创建管理员 `13800000000` / `admin123` —— **登录后请立即改密**。
 - 想要演示数据：把设置里的「首次启动写入演示数据」打开后重启（会拷贝 backend/data-demo.json）；不打开则从空库开始（仅管理员，无业务数据）。
 
 ## 数据在本机
 
-- 业务数据：`~/.dsh/plugins-data/dsh-yangshan-forwarder/data.json`（备份 = 复制该文件）。
-- JWT 密钥由后端在本机生成保存；业务数据不上传任何服务器。
-- 启动日志：`~/.dsh/plugins-data/dsh-yangshan-forwarder/backend.log`。
+| 内容 | 位置 |
+|---|---|
+| 业务数据 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/data.json`（备份 = 复制该文件） |
+| 附件字节 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/attachments/` |
+| JWT / 身份证加密密钥 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/.jwtsecret`、`.idcardkey` |
+| 启动日志 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/backend.log` |
+
+密钥与附件都放在数据目录（不在插件安装目录里），所以插件升级、重装、从 GitHub 重拉都不会丢登录态与附件。
+业务数据不上传任何服务器。
 
 ## AI 免费通道
 
@@ -50,6 +66,12 @@ dsh plugin --profile web add dsh-yangshan-forwarder
 ## 目录
 
 - `dsh-plugin.json`：插件清单（权限、设置页字段、展示图标）。
-- `lib/index.js`：宿主入口（ESM，Cordis `apply(ctx)` 形态：启停子进程、网关发现、自动管理员）。
+- `cordis.patch.yml`：bundle patch（一行 insert 挂载本插件；DSH 装配 profile 必需）。
+- `lib/index.js`：宿主入口（ESM，Cordis `apply(ctx, config)`：启停子进程、网关发现、自动管理员）。
 - `assets/icon.svg`：插件图标。
 - `backend/`：辰运通完整后端（含 node_modules，解压即可 `node server.js`）。
+
+## 已知边界
+
+- 市场校验器要求 bundle 声明 `dsh.bundle.patch`，本插件已带 `cordis.patch.yml`；若手工拷目录，请连同 `cordis.patch.yml` 一起拷，并在 profile 的 `dsh.profile.bundles` 里登记包名。
+- 前端为本地单页应用（`backend/public/admin/index.html`），全部数据在本机 data.json；多人协作需自行部署后端到服务器（见 backend 的 Dockerfile / Caddyfile）。

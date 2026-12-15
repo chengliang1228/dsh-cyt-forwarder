@@ -33,7 +33,11 @@ const { data, persist, newId, genShareCode, acquireSingleInstanceLock, isShareCo
 // 仅当进程环境未提供时才生成/读取；若 .env 或系统环境已配置，则尊重既有值。
 (function resolveSecrets() {
   const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
-  const secretFile = path.join(__dirname, '.jwtsecret');
+  // SECRET_DIR：插件形态下把密钥文件放到数据目录旁（默认仍在 backend/），
+  // 避免插件包升级/重装覆盖安装目录时丢掉密钥、导致所有登录态失效。
+  const secretDir = process.env.SECRET_DIR || __dirname;
+  try { fs.mkdirSync(secretDir, { recursive: true }); } catch (e) {}
+  const secretFile = path.join(secretDir, '.jwtsecret');
   const pairs = [
     ['JWT_SECRET', 'dev-secret-change-in-prod'],
     ['PROMISE_SIGN_SECRET', 'dev-promise-sign-secret-change-in-prod'],
@@ -49,7 +53,7 @@ const { data, persist, newId, genShareCode, acquireSingleInstanceLock, isShareCo
   // 法人身份证号加密密钥：与 JWT 密钥隔离，固化到同目录独立文件 .idcardkey。
   // 未配置时自动生成 32 字节随机串（64 hex）；显式配置 IDCARD_ENC_KEY 则尊重既有值。
   if (!process.env.IDCARD_ENC_KEY) {
-    const keyFile = path.join(__dirname, '.idcardkey');
+    const keyFile = path.join(secretDir, '.idcardkey');
     let kv = '';
     try { kv = fs.readFileSync(keyFile, 'utf8').trim(); } catch (e) { kv = ''; }
     if (!kv) { kv = crypto.randomBytes(32).toString('hex'); try { fs.writeFileSync(keyFile, kv); } catch (e2) { /* 只读盘则仅本次内存生效 */ } }
@@ -78,6 +82,9 @@ const integrations = require('./integrations'); // 第二期：集成适配层�
 const rl = require('./ratelimit');               // P1-2：登录 / 短信速率限制
 
 const PORT = process.env.PORT || 3001;
+// HOST：默认不设 = 沿用原行为（监听所有网卡，供 Docker/服务器部署）。
+// DSH 插件形态下由插件注入 127.0.0.1，避免本机管理台被同局域网其他机器访问。
+const HOST = (process.env.HOST || '').trim();
 
 // 全流程 10 步（与 App 端 WORKFLOW 对齐）
 const WORKFLOW = [
@@ -1365,7 +1372,7 @@ function seedAdmin() {
 }
 
 seedAdmin();
-server.listen(PORT, () => {
+const onListening = () => {
   console.log(`辰运通货代后端已启动: http://localhost:${PORT}`);
   console.log(`WebSocket: ws://localhost:${PORT}/api/ws?token=<JWT>`);
   if (process.env.FREIGHT_API_URL && process.env.FREIGHT_API_KEY) {
@@ -1373,6 +1380,13 @@ server.listen(PORT, () => {
   } else {
     console.log('[price] 未配置 FREIGHT_API_URL/KEY，运价使用后台定价规则(manual)');
   }
+};
+if (HOST) server.listen(PORT, HOST, onListening); else server.listen(PORT, onListening);
+server.on('error', (e) => {
+  // 端口被占用（EADDRINUSE）时给出明确退出码，插件据此顺延端口重试；
+  // 其他错误（EACCES 等）同样打日志退出，避免静默挂着不监听。
+  console.error('[FATAL] 监听失败 ' + PORT + (HOST ? '@' + HOST : '') + '：' + (e && e.message));
+  process.exit(1);
 });
 
 // ================= 优雅关闭（P0 地基 G5）=================

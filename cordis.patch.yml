@@ -1,0 +1,11 @@
+# dsh-yangshan-forwarder bundle patch.
+#
+# 一行 insert 即挂载 Host 半身（lib/index.js）。
+# 加载器约定：insert 行的 id / name 必须等于 package.json 的 name（裸包名），
+# 否则市场/宿主的热挂载与启动装配都找不到这一行。
+#
+# 设置项由 dsh-plugin.json 的 SettingsSection（x-dsh-tui）提供，写入本行 config，
+# 因此这里不需要预置 config 块；缺省值在 lib/index.js 的 DEFAULTS 里兜底。
+- insert:
+    - id: dsh-yangshan-forwarder
+      name: 'dsh-yangshan-forwarder'

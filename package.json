@@ -1,6 +1,6 @@
 {
   "name": "dsh-yangshan-forwarder",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "辰运通货代工作台 DSH 插件：本地托管辰运通后端，数据本机存储，AI 默认走 dsh-our-free-model 免费网关。",
   "main": "lib/index.js",
   "type": "module",
@@ -17,10 +17,23 @@
     "lib",
     "assets",
     "backend",
+    "cordis.patch.yml",
     "dsh-plugin.json",
     "README.md"
   ],
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.18.0"
+  },
   "dsh": {
-    "plugin": true
+    "plugin": true,
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   }
 }
