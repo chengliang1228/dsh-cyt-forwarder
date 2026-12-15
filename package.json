@@ -33,10 +33,10 @@
       "dsh": ">=0.2.0-rc.2"
     },
     "bundle": {
-      "patch": "./cordis.patch.yml"
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
     },
-    "manifestVersion": 1,
-    "listedByDefault": true
+    "manifestVersion": 1
   },
   "icon": "./assets/icon.svg",
   "keywords": [
