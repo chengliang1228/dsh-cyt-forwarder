@@ -16,7 +16,9 @@ const http = require('http');
 const os = require('os');
 const path = require('path');
 const fs = require('fs');
-const WebSocket = require('./node_modules/ws');
+// 走 Node 的正常解析：插件形态下 ws 由 pnpm 装到 profile/node_modules（不在 backend/node_modules），
+// 写死相对路径会在干净安装上直接 MODULE_NOT_FOUND、整个后端起不来。
+const WebSocket = require('ws');
 
 const EDGE_CANDIDATES = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',

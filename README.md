@@ -63,9 +63,15 @@ dsh plugin --profile web add github:chengliang/dsh-yangshan-forwarder
 | freeGatewayModels | 免费网关模型清单，逗号分隔按序回退（留空 = 自动） |
 | openBrowserOnStart | 启动后打开浏览器（默认开） |
 
+## 兼容性（按 DSH 宿主版本）
+
+- 当前宿主（0.2.2-rc.5）的插件清单只读 `package.json` 的 `dsh` 字段：`dsh.manifestVersion: 1`、`dsh.bundle.patch`、`engines.dsh`；设置面板由插件导出的 `Config`（schemastery schema）渲染。
+- 本插件同时保留旧的 `dsh-plugin.json`（给更老宿主 / 市场旧版目录用），新宿主不读它，留着无害。
+- `@deepseek-ai/schemastery` 是宿主提供的 peer（npm 上不发布），所以声明为 optional `peerDependencies`：宿主有就用它渲染设置面板，没有则 `Config` 为空、插件照常加载（设置改到 `cordis.patch.yml` 的 `config:` 手写）。
+
 ## 目录
 
-- `dsh-plugin.json`：插件清单（权限、设置页字段、展示图标）。
+- `dsh-plugin.json`：旧版插件清单（权限、设置页字段、展示图标；新宿主已不读，保留兼容）。
 - `cordis.patch.yml`：bundle patch（一行 insert 挂载本插件；DSH 装配 profile 必需）。
 - `lib/index.js`：宿主入口（ESM，Cordis `apply(ctx, config)`：启停子进程、网关发现、自动管理员）。
 - `assets/icon.svg`：插件图标。
