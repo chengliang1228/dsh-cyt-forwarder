@@ -1,0 +1,73 @@
+{
+  "name": "dsh-cyt-forwarder",
+  "version": "0.2.1",
+  "description": "辰运通货代工作台 DSH 插件：本地托管辰运通后端，数据本机存储，AI 默认走 dsh-our-free-model 免费网关。",
+  "main": "lib/index.js",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./icon": "./assets/icon.svg",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "backend",
+    "cordis.patch.yml",
+    "dsh-plugin.json",
+    "README.md",
+    "locale/*.json"
+  ],
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.18.0"
+  },
+  "dsh": {
+    "plugin": true,
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    },
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "icon": "./assets/icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "forwarder",
+    "logistics",
+    "freight",
+    "货代",
+    "辰运通"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chengliang1228/dsh-cyt-forwarder.git"
+  },
+  "homepage": "https://github.com/chengliang1228/dsh-cyt-forwarder#readme",
+  "bugs": {
+    "url": "https://github.com/chengliang1228/dsh-cyt-forwarder/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  }
+}
