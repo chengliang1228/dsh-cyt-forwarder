@@ -1,0 +1,66 @@
+# 辰运通国际物流 · 云端一键编排
+# 用法：在 backend 目录执行  docker compose up -d --build
+#   - cyt-backend : Node 后端（数据挂卷持久化）
+#   - caddy            : 反向代理 + 自动申请/续期 Let's Encrypt 免费证书
+services:
+  cyt-backend:
+    build: .
+    container_name: cyt-backend
+    restart: unless-stopped
+    expose:
+      - "3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - DATA_FILE=/data/data.json
+      # 附件必须落在持久化卷，否则容器重建后全部附件丢失。
+      - ATTACH_DIR=/data/attachments
+      # 密钥必须由宿主机 .env 显式注入；留空占位会绕过生产守卫，导致全站 token 可被伪造。
+      # ${VAR:?...} 语法在缺失或为空时直接拒绝启动，杜绝弱占位值蒙混过关。
+      - JWT_SECRET=${JWT_SECRET:?必须在 .env 注入 JWT_SECRET（32 字节以上随机串）}
+      - QUOTE_SIGN_SECRET=${QUOTE_SIGN_SECRET:?必须在 .env 注入 QUOTE_SIGN_SECRET}
+      - PROMISE_SIGN_SECRET=${PROMISE_SIGN_SECRET:?必须在 .env 注入 PROMISE_SIGN_SECRET}
+      - SITE_BASE_URL=${SITE_BASE_URL:-https://chenyuntong.cn}
+      # 内部组令牌：必须与 agent-worker 用同一个值，否则 worker 调内部端点一律 403。
+      # 未注入时内部端点返回 503 agent_disabled（worker 也会直接拒启），属预期安全默认。
+      - AGENT_INTERNAL_TOKEN=${AGENT_INTERNAL_TOKEN:?必须在 .env 注入 AGENT_INTERNAL_TOKEN}
+      # worker 容器通过服务名访问，来源是 Docker 桥接私网而非回环，
+      # 故显式放行私网来源（令牌仍是唯一边界）。端口只 expose 不 ports，公网到不了 3001。
+      - AGENT_INTERNAL_TRUST_NETWORK=1
+      # 经 Caddy 反代，必须信任一跳 X-Forwarded-For 才能拿到真实客户端 IP（限流/审计口径）。
+      - TRUST_PROXY=1
+    volumes:
+      - cyt-data:/data
+
+  agent-worker:
+    build: .
+    container_name: cyt-agent-worker
+    restart: unless-stopped
+    command: ["node", "agent-worker.js"]
+    environment:
+      - AGENT_INTERNAL_TOKEN=${AGENT_INTERNAL_TOKEN:?必须在 .env 注入 AGENT_INTERNAL_TOKEN}
+      - AGENT_API_BASE=http://cyt-backend:3001
+      - NODE_ENV=production
+      - AGENT_WORKER_POLL_MS=5000
+    depends_on:
+      - cyt-backend
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: cyt-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Docker 专用配置：上游走 compose 服务名，不能用宿主机回环地址。
+      - ./Caddyfile.docker:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - cyt-backend
+
+volumes:
+  cyt-data:
+  caddy-data:
+  caddy-config:
