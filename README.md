@@ -52,6 +52,7 @@ dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-cyt-forwarder
 | 启动日志 | `~/.dsh/plugins-data/dsh-cyt-forwarder/backend.log` |
 
 密钥与附件都放在数据目录（不在插件安装目录里），所以插件升级、重装、从 GitHub 重拉都不会丢登录态与附件。
+> 从旧名 `dsh-yangshan-forwarder` 升级：数据目录随之改为 `dsh-cyt-forwarder`。如需保留原有业务数据/登录态，把旧目录 `~/.dsh/plugins-data/dsh-yangshan-forwarder/` 内的 `data.json`、`.jwtsecret`、`.idcardkey`、`attachments/` 复制到新目录 `~/.dsh/plugins-data/dsh-cyt-forwarder/` 后再启动；不复制则从空库开始（仍会自动建管理员）。
 业务数据不上传任何服务器。
 
 ## AI 免费通道
