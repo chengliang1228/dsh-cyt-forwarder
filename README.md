@@ -1,4 +1,4 @@
-# dsh-yangshan-forwarder（辰运通货代工作台 DSH 插件）
+# dsh-cyt-forwarder（辰运通货代工作台 DSH 插件）
 
 把辰运通后端（订单/询价/财务/单证/AI 数字员工/HS 分类）作为 DSH 本地插件托管：
 插件加载时以子进程启动 backend，数据落在你本机，AI 默认走 dsh-our-free-model 的免费模型网关零成本调用。
@@ -12,7 +12,7 @@
 dsh plugin --profile web add dsh-our-free-model
 
 # 2) 再装辰运通插件
-dsh plugin --profile web add dsh-yangshan-forwarder
+dsh plugin --profile web add dsh-cyt-forwarder
 ```
 
 ### 方式 B：直接装 GitHub 仓库（未收录前即可用）
@@ -22,7 +22,7 @@ dsh plugin --profile web add dsh-yangshan-forwarder
 ```bash
 dsh plugin --profile web add dsh-our-free-model
 # 把 <你的 GitHub 用户名> 换成实际仓库 owner（仓库推上去之后才可用）
-dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-yangshan-forwarder
+dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-cyt-forwarder
 ```
 
 - 装完重启 DSH，插件会自动启动后端并打开工作台；装完不想重启可用市场的「热挂载」（本插件 `cordis.patch.yml` 是纯 insert 行，可热挂）。
@@ -46,10 +46,10 @@ dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-yangshan-forwa
 
 | 内容 | 位置 |
 |---|---|
-| 业务数据 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/data.json`（备份 = 复制该文件） |
-| 附件字节 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/attachments/` |
-| JWT / 身份证加密密钥 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/.jwtsecret`、`.idcardkey` |
-| 启动日志 | `~/.dsh/plugins-data/dsh-yangshan-forwarder/backend.log` |
+| 业务数据 | `~/.dsh/plugins-data/dsh-cyt-forwarder/data.json`（备份 = 复制该文件） |
+| 附件字节 | `~/.dsh/plugins-data/dsh-cyt-forwarder/attachments/` |
+| JWT / 身份证加密密钥 | `~/.dsh/plugins-data/dsh-cyt-forwarder/.jwtsecret`、`.idcardkey` |
+| 启动日志 | `~/.dsh/plugins-data/dsh-cyt-forwarder/backend.log` |
 
 密钥与附件都放在数据目录（不在插件安装目录里），所以插件升级、重装、从 GitHub 重拉都不会丢登录态与附件。
 业务数据不上传任何服务器。

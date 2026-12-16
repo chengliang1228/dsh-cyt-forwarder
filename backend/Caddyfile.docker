@@ -1,13 +1,13 @@
 # 辰运通国际物流 · Docker Compose 专用反向代理配置
 #
-# 与 Caddyfile 的唯一区别：上游用 compose 服务名 yangshan-backend:3001，
+# 与 Caddyfile 的唯一区别：上游用 compose 服务名 cyt-backend:3001，
 # 而不是宿主机回环 127.0.0.1:3001（caddy 容器内回环上没有 Node 进程，
 # 用回环地址会让所有请求 502）。
 # Windows + nssm 直跑 node 的场景请继续用原 Caddyfile。
 
 chenyuntong.cn {
     encode gzip zstd
-    reverse_proxy yangshan-backend:3001
+    reverse_proxy cyt-backend:3001
 }
 
 www.chenyuntong.cn {

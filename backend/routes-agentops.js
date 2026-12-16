@@ -45,7 +45,7 @@ function fail(res, e) {
 //   · 未配置 AGENT_INTERNAL_TOKEN → 内部端点一律 503，绝不裸奔。
 //   · 令牌比较用等长摘要 + timingSafeEqual，避免长度/前缀差异泄露。
 //   · 来源默认只信任回环（本机 worker 直连）。
-//   · Docker Compose 里 worker 走服务名 yangshan-backend，来源是桥接私网（172.x）而非回环，
+//   · Docker Compose 里 worker 走服务名 cyt-backend，来源是桥接私网（172.x）而非回环，
 //     必须显式 AGENT_INTERNAL_TRUST_NETWORK=1 才放行私网；容器端口只 expose 不 ports 映射。
 //   · 需要更精确的网段收口时用 AGENT_INTERNAL_ALLOW_IPS=172.17.0.0/16,10.0.0.5，
 //     命中即放行、优先级高于 TRUST_NETWORK（仍要求带对令牌）。

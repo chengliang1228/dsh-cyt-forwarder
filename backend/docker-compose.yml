@@ -1,11 +1,11 @@
 # 辰运通国际物流 · 云端一键编排
 # 用法：在 backend 目录执行  docker compose up -d --build
-#   - yangshan-backend : Node 后端（数据挂卷持久化）
+#   - cyt-backend : Node 后端（数据挂卷持久化）
 #   - caddy            : 反向代理 + 自动申请/续期 Let's Encrypt 免费证书
 services:
-  yangshan-backend:
+  cyt-backend:
     build: .
-    container_name: yangshan-backend
+    container_name: cyt-backend
     restart: unless-stopped
     expose:
       - "3001"
@@ -30,24 +30,24 @@ services:
       # 经 Caddy 反代，必须信任一跳 X-Forwarded-For 才能拿到真实客户端 IP（限流/审计口径）。
       - TRUST_PROXY=1
     volumes:
-      - yangshan-data:/data
+      - cyt-data:/data
 
   agent-worker:
     build: .
-    container_name: yangshan-agent-worker
+    container_name: cyt-agent-worker
     restart: unless-stopped
     command: ["node", "agent-worker.js"]
     environment:
       - AGENT_INTERNAL_TOKEN=${AGENT_INTERNAL_TOKEN:?必须在 .env 注入 AGENT_INTERNAL_TOKEN}
-      - AGENT_API_BASE=http://yangshan-backend:3001
+      - AGENT_API_BASE=http://cyt-backend:3001
       - NODE_ENV=production
       - AGENT_WORKER_POLL_MS=5000
     depends_on:
-      - yangshan-backend
+      - cyt-backend
 
   caddy:
     image: caddy:2-alpine
-    container_name: yangshan-caddy
+    container_name: cyt-caddy
     restart: unless-stopped
     ports:
       - "80:80"
@@ -58,9 +58,9 @@ services:
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
-      - yangshan-backend
+      - cyt-backend
 
 volumes:
-  yangshan-data:
+  cyt-data:
   caddy-data:
   caddy-config:

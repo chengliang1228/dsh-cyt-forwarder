@@ -1,5 +1,5 @@
 'use strict';
-// Agent 时代 · 第二期核心：港口本地实时情报层（Yangshan Pulse）
+// Agent 时代 · 第二期核心：港口本地实时情报层（CYT Pulse）
 //
 // 为什么这是第一优先级（战略依据，来自 docs/research-industry-painpoints.md 第五章）：
 //   行业信息不对称分三类，被 agent 摧毁的难易度完全不同。

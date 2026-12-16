@@ -1,5 +1,5 @@
 {
-  "name": "dsh-yangshan-forwarder",
+  "name": "dsh-cyt-forwarder",
   "version": "0.2.1",
   "description": "辰运通货代工作台 DSH 插件：本地托管辰运通后端，数据本机存储，AI 默认走 dsh-our-free-model 免费网关。",
   "main": "lib/index.js",
@@ -54,11 +54,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_NAME/dsh-yangshan-forwarder.git"
+    "url": "git+https://github.com/YOUR_GITHUB_NAME/dsh-cyt-forwarder.git"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_NAME/dsh-yangshan-forwarder#readme",
+  "homepage": "https://github.com/YOUR_GITHUB_NAME/dsh-cyt-forwarder#readme",
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_NAME/dsh-yangshan-forwarder/issues"
+    "url": "https://github.com/YOUR_GITHUB_NAME/dsh-cyt-forwarder/issues"
   },
   "peerDependencies": {
     "@deepseek-ai/schemastery": "^3.18.4"

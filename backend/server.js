@@ -434,7 +434,7 @@ app.get('/api/health', (req, res) => {
   const mem = process.memoryUsage();
   res.json({
     ok: true,
-    service: 'yangshan-forwarder',
+    service: 'cyt-forwarder',
     version: require('./package.json').version,
     uptimeSec: Math.floor(process.uptime()),
     time: Date.now(),
@@ -1280,7 +1280,7 @@ app.get('/ready', (req, res) => {
   const agentEnabled = !!process.env.AGENT_INTERNAL_TOKEN;
   res.json({
     ready: true,
-    service: 'yangshan-forwarder',
+    service: 'cyt-forwarder',
     ts: Date.now(),
     storeLoaded: !!(data && typeof data === 'object'),
     agent: {

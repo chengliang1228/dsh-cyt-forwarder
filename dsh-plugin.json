@@ -1,7 +1,7 @@
 {
   "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
-  "id": "dsh-yangshan-forwarder",
-  "name": "dsh-yangshan-forwarder",
+  "id": "dsh-cyt-forwarder",
+  "name": "dsh-cyt-forwarder",
   "version": "0.2.1",
   "manifestVersion": "0.15",
   "description": "辰运通货代工作台：把辰运通后端（含管理 SPA、订单/询价/财务/单证/AI 数字员工）作为 DSH 本地插件托管，数据留在本机 DATA_FILE，AI 默认走本机免费模型网关（dsh-our-free-model 推荐免费组）零成本调用。",
@@ -16,22 +16,22 @@
   },
   "permissions": [
     {
-      "name": "dsh-yangshan-forwarder.process.spawn",
+      "name": "dsh-cyt-forwarder.process.spawn",
       "scope": "subprocess",
       "reason": "以子进程方式启动辰运通后端（node server.js），端口被占时自动换端口重试。"
     },
     {
-      "name": "dsh-yangshan-forwarder.fs.read",
+      "name": "dsh-cyt-forwarder.fs.read",
       "scope": "filesystem-read",
       "reason": "读取已安装的辰运通后端源码与本机免费模型插件设置（网关地址/relay key），均不外发。"
     },
     {
-      "name": "dsh-yangshan-forwarder.fs.write",
+      "name": "dsh-cyt-forwarder.fs.write",
       "scope": "dsh-home",
       "reason": "在插件数据目录写入本地业务数据库 data.json 与启动日志（仅本机使用）。"
     },
     {
-      "name": "dsh-yangshan-forwarder.network",
+      "name": "dsh-cyt-forwarder.network",
       "scope": "network",
       "reason": "调用本机免费模型网关 127.0.0.1:18326 完成 AI 补全；可选直连 DeepSeek 官方 API（设置 aiProvider=deepseek 时需要 DEEPSEEK_API_KEY）。"
     }
@@ -42,13 +42,13 @@
       {
         "apiVersion": "tui.dsh/v1alpha1",
         "kind": "SettingsSection",
-        "id": "dsh-yangshan-forwarder.settings",
-        "name": "dsh_yangshan_forwarder_settings",
+        "id": "dsh-cyt-forwarder.settings",
+        "name": "dsh_cyt_forwarder_settings",
         "spec": {
-          "namespace": "dsh-yangshan-forwarder",
+          "namespace": "dsh-cyt-forwarder",
           "title": "辰运通货代工作台",
           "titles": {
-            "en": "Yangshan Forwarder Console",
+            "en": "CYT Forwarder Console",
             "zh": "辰运通货代工作台"
           },
           "fields": [
@@ -139,6 +139,6 @@
     ]
   },
   "source": {
-    "repository": "https://github.com/YOUR_GITHUB_NAME/dsh-yangshan-forwarder"
+    "repository": "https://github.com/YOUR_GITHUB_NAME/dsh-cyt-forwarder"
   }
 }

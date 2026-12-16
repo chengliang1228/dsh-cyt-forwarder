@@ -5,7 +5,7 @@
 # Let's Encrypt 申请证书并每 ~60 天自动续期，无需手动配置。
 #
 # 上游地址按部署方式（当前生产是 Windows + nssm 直跑 node）：upstream 用 127.0.0.1:3001。
-# 若改 Docker Compose，把 127.0.0.1:3001 改成服务名 yangshan-backend:3001。
+# 若改 Docker Compose，把 127.0.0.1:3001 改成服务名 cyt-backend:3001。
 
 chenyuntong.cn {
     # gzip：admin 页面约 301 KB，gzip 后约 82 KB（省 72.8%）。

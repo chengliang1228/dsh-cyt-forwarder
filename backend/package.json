@@ -1,5 +1,5 @@
 {
-  "name": "yangshan-forwarder-backend",
+  "name": "cyt-forwarder-backend",
   "version": "1.0.0",
   "private": true,
   "description": "港口货代 App 云端后端：多端实时同步 + 实时运价 Provider",

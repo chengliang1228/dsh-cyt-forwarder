@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: yangshan-backend
+    name: cyt-backend
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -24,12 +24,12 @@ services:
       - key: PROMISE_SIGN_SECRET
         sync: false
     disks:
-      - name: yangshan-data
+      - name: cyt-data
         mountPath: /data
         sizeGB: 1
 
   - type: worker
-    name: yangshan-agent-worker
+    name: cyt-agent-worker
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -37,7 +37,7 @@ services:
       - key: AGENT_INTERNAL_TOKEN
         sync: false
       - key: AGENT_API_BASE
-        value: http://yangshan-backend:3001
+        value: http://cyt-backend:3001
       - key: NODE_ENV
         value: production
       - key: AGENT_WORKER_POLL_MS
