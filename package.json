@@ -12,7 +12,8 @@
     ".": "./lib/index.js",
     "./icon": "./assets/icon.svg",
     "./package.json": "./package.json",
-    "./client": "./lib/client.js"
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib",
@@ -20,7 +21,8 @@
     "backend",
     "cordis.patch.yml",
     "dsh-plugin.json",
-    "README.md"
+    "README.md",
+    "locale/*.json"
   ],
   "dependencies": {
     "express": "^4.19.2",

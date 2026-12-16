@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "辰运通货代工作台",
+    "description": "辰运通本地货代工作台。从侧栏底部「辰运通」胶囊或设置页「辰运通」卡片打开。后端在本机运行，数据只存在本机；AI 默认走 dsh-our-free-model 免费网关（请先装该插件），也可在 aiProvider=deepseek 且配置 DEEPSEEK_API_KEY 时用官方 API。涵盖订单、询价、单证、财务与 AI 数字员工。"
+  }
+}

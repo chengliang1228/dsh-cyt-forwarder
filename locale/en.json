@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CYT Forwarder Console",
+    "description": "Local freight-forwarding workspace for ChengyunTong. Opens from the 'CYT' capsule at the sidebar footer or the 'CYT' card in Settings. Runs the backend locally with data kept on this machine; AI uses the free gateway from dsh-our-free-model by default (install that plugin first), or DeepSeek official API when aiProvider=deepseek with DEEPSEEK_API_KEY set. Covers orders, inquiries, documents, finance and AI digital staff."
+  }
+}
