@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价比价 · 把不同口径的货代报价拉到同一把尺子 | 辰运通</title>
+<meta name="description" content="三家货代报价口径各不相同（裸海运费 / ALL-IN / 含目的港 / 不同币种），直接比价必然比错。本工具统一币种与口径，检测各家漏列的必发生项，并明确告诉你这几份报价「能不能比」——不能比时直接说不能比，不给错误的低价推荐。免费、不用注册。">
+<link rel="canonical" href="/compare">
+<style>
+:root{--ink:#12181f;--ink2:#3d4a58;--ink3:#66727f;--line:#e3e8ee;--bg:#fff;--bg2:#f7f9fb;
+--brand:#0b5fff;--good:#0a7f5a;--warn:#b06a00;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center}
+nav.n a{margin-left:18px;font-size:14px;color:var(--ink2)}
+nav.n a:hover{color:var(--brand)}
+h1{font-size:28px;margin:30px 0 6px;letter-spacing:-.3px}
+h2{font-size:19px;margin:30px 0 8px}
+.lead{color:var(--ink2);font-size:16px}
+.note{background:var(--bg2);border-left:3px solid var(--brand);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0;font-size:14px;color:var(--ink2)}
+.warnbox{background:#fff8ee;border-left-color:var(--warn)}
+.badbox{background:#fdf3f2;border-left-color:var(--bad)}
+textarea{width:100%;min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+border:1px solid var(--line);border-radius:6px;padding:10px;line-height:1.6;resize:vertical}
+input,select{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit}
+button{background:var(--brand);color:#fff;border:none;border-radius:6px;padding:11px 24px;font-size:15px;
+font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:#0847c4}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{background:var(--bg2)}
+button.sm{padding:6px 14px;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--bg2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pill-g{background:#e6f5ef;color:var(--good)}.pill-y{background:#fdf1e0;color:var(--warn)}
+.pill-r{background:#fdeceb;color:var(--bad)}.pill-n{background:#f1f3f6;color:var(--ink3)}
+.quote{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.quote-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.quote-head .no{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.hidden{display:none}
+.result{margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:24px;letter-spacing:-.5px}
+.kpi span{font-size:12px;color:var(--ink3)}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:20px 0;color:var(--ink3);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;width:100%">
+  <div class="logo"><a href="/" style="color:var(--ink)">辰运通<span>.</span></a></div>
+  <nav class="n" style="margin-left:auto">
+    <a href="/xray">报价体检</a><a href="/compare">报价比价</a><a href="/trust">履约榜</a><a href="/dest">目的港费用</a><a href="/admin" style="color:var(--brand)">同行货代？开通工作台 →</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+<h1>报价比价</h1>
+<p class="lead">把几家货代的报价贴进来，自动统一币种与口径，算出真实差异。<br>免费、不用注册，数据不留存。</p>
+
+<div class="note">
+  <b>为什么不能直接比？</b>　甲家报「海运费 USD 1200 + 一堆人民币本地费」，乙家报「ALL-IN ¥18000」，丙家报「海运费 ¥8500，其余实报实销」——
+  <b>口径、币种、包含范围都不一样，直接加总比出来的低价没有意义</b>：少列三项的那家当然便宜。
+  本工具把各家拉到同一把尺子上，<b>并明确告诉你这几份能不能比</b>。
+</div>
+
+<h2>第一步：贴入各家报价</h2>
+<p style="color:var(--ink2);font-size:14px;margin:0 0 12px">
+  每行一条费用，格式 <code>费用名称 金额</code>（空格或逗号分隔都行）。示例：<code>码头操作费 THC 1200</code>
+</p>
+<div id="quotes"></div>
+<button type="button" class="ghost sm" id="btnAdd">＋ 再加一家报价</button>
+<button type="button" class="ghost sm" id="btnDemo" style="margin-left:8px">填入示例数据</button>
+
+<h2>第二步：设置统一口径</h2>
+<div class="grid2">
+  <div><label>折算为统一币种</label>
+    <select id="baseCurrency"><option>CNY</option><option>USD</option><option>EUR</option></select></div>
+  <div><label>比对口径</label>
+    <select id="scope">
+      <option value="ORIGIN">起运港口径（推荐）</option>
+      <option value="DOOR">门到门口径（含目的港）</option>
+      <option value="ALL">全部已列明项</option>
+    </select></div>
+  <div><label>汇率 1 USD = ? CNY</label><input id="fxUsd" value="7.10"></div>
+  <div><label>汇率 1 EUR = ? CNY</label><input id="fxEur" value="7.80"></div>
+</div>
+<div class="note warnbox" style="font-size:13px">
+  <b>为什么汇率要你自己填？</b>　汇率是事实不是配置。如果我们内置一个默认值，结论看起来确定了，实际是我们编的。
+  请填你今天实际结汇的汇率。
+</div>
+
+<button id="btnRun" style="margin-top:14px">开始比价</button>
+
+<div class="result hidden" id="out"></div>
+</div>
+
+<footer><div class="wrap">辰运通 · ChenyunTong　|　<a href="/">首页</a> · <a href="/xray">报价体检</a> · <a href="/compare">报价比价</a> · <a href="/llms.txt">/llms.txt</a><br><span style="font-size:12px"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">沪ICP备2026062434号-1</a></span>
+<!--PUBLIC_CONTACT_SLOT--></div></footer>
+
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function parseLines(text){
+  return text.split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+    var m = l.match(/^(.*?)[\s,，\t]+(-?\d+(?:\.\d+)?)\s*$/);
+    if(m) return {label:m[1].trim(), amount:parseFloat(m[2])};
+    var m2 = l.match(/^(-?\d+(?:\.\d+)?)[\s,，\t]+(.*)$/);
+    if(m2) return {label:m2[2].trim(), amount:parseFloat(m2[1])};
+    return null;
+  }).filter(Boolean);
+}
+var n = 0;
+function addQuote(name, cur, text){
+  n++;
+  var id = 'q' + Date.now() + n;
+  var d = document.createElement('div');
+  d.className = 'quote'; d.id = id;
+  d.innerHTML =
+    '<div class="quote-head">'+
+      '<span class="no">'+n+'</span>'+
+      '<input placeholder="报价方名称，如「甲公司」" value="'+esc(name||'')+'" class="qname" style="flex:1;min-width:150px">'+
+      '<select class="qcur"><option value="CNY"'+(cur==='CNY'?' selected':'')+'>人民币 CNY</option>'+
+        '<option value="USD"'+(cur==='USD'?' selected':'')+'>美元 USD</option>'+
+        '<option value="EUR"'+(cur==='EUR'?' selected':'')+'>欧元 EUR</option></select>'+
+      '<button type="button" class="ghost sm" onclick="document.getElementById(\''+id+'\').remove()">删除</button>'+
+    '</div>'+
+    '<textarea class="qraw" placeholder="海运费 1200&#10;码头操作费 THC 1200&#10;文件费 500">'+esc(text||'')+'</textarea>';
+  document.getElementById('quotes').appendChild(d);
+  return id;
+}
+document.getElementById('btnAdd').onclick = function(){ addQuote('', 'CNY', ''); };
+document.getElementById('btnDemo').onclick = function(){
+  document.getElementById('quotes').innerHTML = '';
+  n = 0;
+  addQuote('齐全甲','CNY','海运费 1200\n码头操作费 THC 1200\n文件费 500\n铅封费 100\n拖车费 2000\n报关费 300\n代理服务费 800');
+  addQuote('裸价乙','CNY','海运费 900\n拖车费 2000');
+  addQuote('一口价丙','CNY','海运费 1000\n码头操作费 THC 1200\n文件费 500\n铅封费 100\n拖车费 1800\n报关费 300\n代理服务费 600');
+};
+document.getElementById('btnDemo').click();
+
+var CATNAME={BASE:'海运费',SURCHARGE:'附加费',LOCAL:'起运港本地费',DEST:'目的港费用',SERVICE:'货代服务费',UNKNOWN:'未分类'};
+
+document.getElementById('btnRun').onclick = async function(){
+  var blocks = Array.from(document.querySelectorAll('#quotes .quote'));
+  var quotes = [];
+  blocks.forEach(function(b, i){
+    var raw = b.querySelector('.qraw').value;
+    var items = parseLines(raw);
+    if(!items.length) return;
+    quotes.push({
+      id: 'q' + (i+1),
+      name: (b.querySelector('.qname').value || '').trim() || ('第' + (i+1) + '家'),
+      currency: b.querySelector('.qcur').value,
+      items: items
+    });
+  });
+  if(quotes.length < 2){ alert('至少需要 2 家有内容的报价才能比价'); return; }
+
+  var base = document.getElementById('baseCurrency').value;
+  var fx = {};
+  fx.USD = parseFloat(document.getElementById('fxUsd').value);
+  fx.EUR = parseFloat(document.getElementById('fxEur').value);
+  var body = {
+    quotes: quotes, baseCurrency: base, fx: fx,
+    scope: document.getElementById('scope').value
+  };
+
+  var btn = this; btn.disabled = true; btn.textContent = '比价中…';
+  try{
+    var r = await fetch('/api/open/v1/quote/compare', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+    var j = await r.json();
+    if(!r.ok){
+      if(r.status === 429) alert('请求太频繁，请稍后再试（免费额度按 IP 限制）');
+      else alert('比价失败：' + (j.error || r.status));
+      return;
+    }
+    render(j.compare, base);
+  }catch(e){ alert('比价失败：' + e.message); }
+  finally{ btn.disabled = false; btn.textContent = '开始比价'; }
+};
+
+function render(c, base){
+  var out = document.getElementById('out');
+  out.classList.remove('hidden');
+  var h = '';
+
+  if(!c.comparable){
+    h += '<div class="note badbox"><b style="font-size:16px">这几份报价现在不能比</b>'+
+         '<p style="margin:8px 0 0">我们<b>不会</b>在这种情况下给你一个「最低价推荐」，因为那必然是错的。</p></div>';
+    h += '<h2>为什么不能比</h2>';
+    c.blockers.forEach(function(b){
+      h += '<div class="note badbox"><b>'+esc(b.code)+'</b><div style="margin-top:6px">'+esc(b.message)+'</div></div>';
+      if(b.detail){
+        h += '<table><thead><tr><th>报价方</th><th>还缺这些（补齐后才能比）</th></tr></thead><tbody>';
+        b.detail.forEach(function(d){
+          var all = [].concat(d.missingItems, d.missingCategories).filter(Boolean);
+          h += '<tr><td>'+esc(d.name)+'</td><td>'+(all.length? all.map(function(x){return esc(catName(x));}).join('、') : '齐全')+'</td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+    });
+    h += '<div class="note"><b>下一步：</b>把上面的缺口清单发回给各家，让他们按同一口径重报一份完整报价，再回来比一次。</div>';
+  } else {
+    h += '<div class="note" style="border-left-color:var(--good)"><b style="font-size:16px;color:var(--good)">口径一致，可以比</b></div>';
+    h += '<div class="kpis">'+
+         '<div class="kpi"><b style="color:var(--good)">'+esc(c.verdict.winnerName)+'</b><span>最低：'+c.verdict.winnerSubtotal+' '+base+'</span></div>'+
+         '<div class="kpi"><b>'+c.verdict.spread+'</b><span>最高最低价差 '+base+'</span></div>'+
+         '<div class="kpi"><b>'+c.verdict.spreadPct+'%</b><span>价差幅度</span></div>'+
+         '<div class="kpi"><b>'+c.quoteCount+'</b><span>参与比价的报价数</span></div>'+
+         '</div>';
+    h += '<h2>由低到高</h2><table><thead><tr><th>#</th><th>报价方</th><th class="num">合计（'+base+'）</th><th>健康度</th><th>说明</th></tr></thead><tbody>';
+    c.ranking.forEach(function(x){
+      var gc = x.riskGrade==='A'?'var(--good)':x.riskGrade==='B'?'var(--brand)':x.riskGrade==='C'?'var(--warn)':'var(--bad)';
+      var pc = x.highRiskCount?'pill-r':(x.riskGrade==='A'?'pill-g':'pill-n');
+      h += '<tr><td>'+x.rank+'</td><td><b>'+esc(x.name)+'</b>'+(x.isLowest?' <span class="pill pill-g">最低</span>':'')+'</td>'+
+           '<td class="num"><b>'+x.subtotal+'</b></td>'+
+           '<td><span class="pill '+pc+'" style="color:'+gc+'">'+esc(x.riskGrade)+'</span>'+
+           (x.highRiskCount?' <span class="pill pill-r">'+x.highRiskCount+' 高风险</span>':'')+'</td>'+
+           '<td style="font-size:13px;color:var(--ink2)">'+esc(x.caveat||'—')+'</td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+
+  h += '<h2>各家明细</h2>';
+  c.quotes.forEach(function(q){
+    h += '<h3 style="font-size:16px;margin:20px 0 4px">'+esc(q.name)+'</h3>';
+    h += '<p style="margin:0;color:var(--ink2);font-size:14px">'+
+         '共 '+q.lineCount+' 项，'+esc(q.currency)+' 原币报出；折算 '+esc(base)+' 合计 <b>'+q.subtotal+'</b>';
+    if(q.missingItems.length) h += '　<span class="pill pill-r">缺 '+q.missingItems.length+' 项必发生费用</span>';
+    if(q.outOfScope.length) h += '　<span class="pill pill-y">'+q.outOfScope.length+' 项不在本口径内</span>';
+    h += '</p>';
+    h += '<table><thead><tr><th>类别</th><th class="num">金额（'+base+'）</th></tr></thead><tbody>';
+    Object.keys(q.byCategory).forEach(function(k){
+      h += '<tr><td>'+catName(k)+'</td><td class="num">'+q.byCategory[k]+'</td></tr>';
+    });
+    h += '</tbody></table>';
+    if(q.missingItems.length){
+      h += '<div class="note badbox" style="font-size:13px"><b>这家报价缺失：</b>'+
+           q.missingItems.map(esc).join('、')+'<br>这些是起运港必发生项，缺了几乎必然在后面补收。</div>';
+    }
+  });
+
+  h += '<div class="note warnbox"><b>请务必理解这三条</b><ul class="tight">'+
+       '<li>上述金额是<b>已列明项合计的下限</b>，<b>不是你最终要付的钱</b>。各家共同缺失的费用不参与差异计算，但会实际发生。</li>'+
+       '<li>本工具<b>不替任何一家估价</b>：缺了就是缺了（列在「缺失」里），不套行业均值填充。一旦开始猜，结果就变成又一份没人背书的报价。</li>'+
+       '<li><b>低价伴随高风险时，便宜通常是假的</b>——表里已用红色标出这类报价，别直接按最低价决策。</li>'+
+       '</ul></div>';
+
+  out.innerHTML = h;
+  out.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function catName(k){
+  if(CATNAME[k]) return CATNAME[k];
+  var m = {BASE:'海运费',SURCHARGE:'附加费',LOCAL:'起运港本地费',DEST:'目的港费用',SERVICE:'货代服务费',UNKNOWN:'未分类'};
+  return String(k||'').replace(/^Missing\s*/i,'') || k;
+}
+</script>
+</body>
+</html>
