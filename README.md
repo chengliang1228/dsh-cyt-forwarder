@@ -29,6 +29,12 @@ dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-yangshan-forwa
 - 只装辰运通也能打开用：未装免费模型插件时，AI 自动降级为官方直连（需自备 `DEEPSEEK_API_KEY` 环境变量）或不可用，其余功能不受影响。
 - 市场机制没有「依赖插件连带安装」字段，所以是「免费模型 → 辰运通」两次安装；辰运通对免费模型只是运行时软依赖（读其 settings 与网关）。
 
+## 在 DSH 里的界面
+
+- 侧栏底部「辰运通」胶囊：绿点=运行中，红点=未启动，点击直达工作台。
+- 设置页「辰运通」卡片：服务端口 / AI 通道 / 数据位置三个数字 + 「打开工作台」按钮。
+- 两处界面都只显示状态和入口，全部业务功能在打开后的工作台里；界面继承 DSH 主题，深浅色自适应，文字极少。
+
 ## 首次打开
 
 - 插件自动启动后端并在浏览器打开 `http://127.0.0.1:3100/admin/`（端口被占用时顺延 +1..+10，实际端口见插件日志）。
@@ -77,6 +83,7 @@ dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-yangshan-forwa
 - `dsh-plugin.json`：旧版插件清单（权限、设置页字段、展示图标；新宿主已不读，保留兼容）。
 - `cordis.patch.yml`：bundle patch（一行 insert 挂载本插件；DSH 装配 profile 必需）。
 - `lib/index.js`：宿主入口（ESM，Cordis `apply(ctx, config)`：启停子进程、网关发现、自动管理员）。
+- `lib/client.js`：DSH Web 客户端半部（`window.__ModuleLoader__` 注册侧栏胶囊 + 设置页卡片）。
 - `assets/icon.svg`：插件图标。
 - `backend/`：辰运通完整后端（含 node_modules，解压即可 `node server.js`）。
 

@@ -11,7 +11,8 @@
   "exports": {
     ".": "./lib/index.js",
     "./icon": "./assets/icon.svg",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js"
   },
   "files": [
     "lib",
@@ -36,7 +37,11 @@
       "patch": "./cordis.patch.yml",
       "listedByDefault": true
     },
-    "manifestVersion": 1
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
   },
   "icon": "./assets/icon.svg",
   "keywords": [
