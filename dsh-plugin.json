@@ -2,7 +2,7 @@
   "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
   "id": "dsh-cyt-forwarder",
   "name": "dsh-cyt-forwarder",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "manifestVersion": "0.15",
   "description": "辰运通货代工作台：把辰运通后端（含管理 SPA、订单/询价/财务/单证/AI 数字员工）作为 DSH 本地插件托管，数据留在本机 DATA_FILE，AI 默认走本机免费模型网关（dsh-our-free-model 推荐免费组）零成本调用。",
   "facets": {
