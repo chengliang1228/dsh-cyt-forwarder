@@ -2,9 +2,9 @@
   "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
   "id": "dsh-cyt-forwarder",
   "name": "dsh-cyt-forwarder",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "manifestVersion": "0.15",
-  "description": "辰运通货代工作台：把辰运通后端（含管理 SPA、订单/询价/财务/单证/AI 数字员工）作为 DSH 本地插件托管，数据留在本机 DATA_FILE，AI 默认走本机免费模型网关（dsh-our-free-model 推荐免费组）零成本调用。",
+  "description": "辰运通 Agent 工作台 DSH 插件：完全在 DeepSeek Harness 内操作的原生界面——智能问数、数字员工、工具箱、任务审批与订单执行；AI 直接调用 Harness 已配置模型（自动回退），业务数据保存在本机 data.json。",
   "facets": {
     "host": {
       "entry": "lib/index.js",
@@ -18,110 +18,27 @@
     {
       "name": "dsh-cyt-forwarder.process.spawn",
       "scope": "subprocess",
-      "reason": "以子进程方式启动辰运通后端（node server.js），端口被占时自动换端口重试。"
+      "reason": "以子进程方式启动辰运通后端（backend/server.js），静默监听 127.0.0.1 端口。"
     },
     {
       "name": "dsh-cyt-forwarder.fs.read",
       "scope": "filesystem-read",
-      "reason": "读取已安装的辰运通后端源码与本机免费模型插件设置（网关地址/relay key），均不外发。"
+      "reason": "读取已安装的辰运通后端源码与插件设置（settings.json），均不外发。"
     },
     {
       "name": "dsh-cyt-forwarder.fs.write",
       "scope": "dsh-home",
-      "reason": "在插件数据目录写入本地业务数据库 data.json 与启动日志（仅本机使用）。"
+      "reason": "在插件数据目录写入业务数据库 data.json、插件状态与记忆（仅本机使用）。"
     },
     {
       "name": "dsh-cyt-forwarder.network",
       "scope": "network",
-      "reason": "调用本机免费模型网关 127.0.0.1:18326 完成 AI 补全；可选直连 DeepSeek 官方 API（设置 aiProvider=deepseek 时需要 DEEPSEEK_API_KEY）。"
+      "reason": "只监听并访问 127.0.0.1 的本机业务引擎；模型调用由 Harness 自身的 llm 服务完成，插件不持有任何 API Key。"
     }
   ],
   "contributes": {
     "commands": [],
-    "x-dsh-tui": [
-      {
-        "apiVersion": "tui.dsh/v1alpha1",
-        "kind": "SettingsSection",
-        "id": "dsh-cyt-forwarder.settings",
-        "name": "dsh_cyt_forwarder_settings",
-        "spec": {
-          "namespace": "dsh-cyt-forwarder",
-          "title": "辰运通货代工作台",
-          "titles": {
-            "en": "CYT Forwarder Console",
-            "zh": "辰运通货代工作台"
-          },
-          "fields": [
-            {
-              "path": [
-                "enabled"
-              ],
-              "label": "启用辰运通后端",
-              "kind": "boolean",
-              "hint": "开（默认）= 插件加载时以子进程启动辰运通后端并打开工作台；关 = 不启动，仅保留设置。"
-            },
-            {
-              "path": [
-                "port"
-              ],
-              "label": "后端端口",
-              "kind": "number",
-              "hint": "默认 3100；被占用时按 +1 顺延自动换端口并在日志记录实际端口。"
-            },
-            {
-              "path": [
-                "dataFile"
-              ],
-              "label": "本地数据文件路径",
-              "kind": "text",
-              "hint": "留空 = 插件数据目录下的 data.json（本机本地化存储，不上云）；可填绝对路径自备数据盘。"
-            },
-            {
-              "path": [
-                "seedDemoOnFirstBoot"
-              ],
-              "label": "首次启动写入演示数据",
-              "kind": "boolean",
-              "hint": "数据文件为空时是否写入演示询价/订单（默认关）。开 = 第一次启动即可体验完整功能，之后改数据请先备份 data.json。"
-            },
-            {
-              "path": [
-                "aiProvider"
-              ],
-              "label": "AI 提供方",
-              "kind": "select",
-              "options": [
-                {
-                  "value": "free-gateway",
-                  "label": "本机免费模型网关（推荐，零成本）"
-                },
-                {
-                  "value": "deepseek",
-                  "label": "DeepSeek 官方 API（需 DEEPSEEK_API_KEY）"
-                }
-              ],
-              "hint": "free-gateway = 经 dsh-our-free-model 的推荐免费组多模型回退调用（无需 Key、无需积分）；deepseek = 直连官方 API 按量计费。"
-            },
-            {
-              "path": [
-                "freeGatewayModels"
-              ],
-              "label": "免费网关模型（逗号分隔，按序回退）",
-              "kind": "text",
-              "hint": "默认取推荐免费组前若干个 provider/model 格式模型名；某个模型配额冷却时自动切到下一个。留空 = 自动读取网关 /v1/models 并优先含 free 的模型。"
-            },
-            {
-              "path": [
-                "openBrowserOnStart"
-              ],
-              "label": "启动后打开工作台",
-              "kind": "boolean",
-              "hint": "后端就绪后在默认浏览器打开 http://127.0.0.1:<端口>/admin/（默认开）。"
-            }
-          ]
-        }
-      }
-    ],
+    "x-dsh-tui": [],
     "x-display": [
       {
         "icon": "./assets/icon.svg",

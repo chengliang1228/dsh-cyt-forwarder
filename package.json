@@ -1,66 +1,38 @@
 {
   "name": "dsh-cyt-forwarder",
-  "version": "0.2.2",
-  "description": "辰运通货代工作台 DSH 插件：本地托管辰运通后端，数据本机存储，AI 默认走 dsh-our-free-model 免费网关。",
+  "version": "0.3.0",
+  "description": "辰运通 Agent 工作台 DSH 插件（v0.3.0）：完全在 DeepSeek Harness 内嵌的原生 7 页工作台——指挥舱、智能问数、数字员工、工具箱、任务审批、订单执行；AI 直接调用 Harness 已配置模型（密钥失效自动回退），业务数据保存在本机 data.json。",
   "main": "lib/index.js",
   "type": "module",
   "license": "MIT",
   "engines": {
+    "dsh": ">=0.3.0-rc.4",
     "node": ">=18.0.0"
   },
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./lib/client.js",
     "./icon": "./assets/icon.svg",
     "./package.json": "./package.json",
-    "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib",
     "assets",
     "backend",
+    "locale/*.json",
+    "docs",
     "cordis.patch.yml",
     "dsh-plugin.json",
     "README.md",
-    "locale/*.json"
+    "CONTRACT.md",
+    "LICENSE"
   ],
   "dependencies": {
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "qrcode-generator": "^2.0.4",
     "ws": "^8.18.0"
-  },
-  "dsh": {
-    "plugin": true,
-    "engines": {
-      "dsh": ">=0.2.0-rc.2"
-    },
-    "bundle": {
-      "patch": "./cordis.patch.yml",
-      "listedByDefault": true
-    },
-    "manifestVersion": 1,
-    "client": {
-      "platform": "web",
-      "inject": []
-    }
-  },
-  "icon": "./assets/icon.svg",
-  "keywords": [
-    "dsh-plugin",
-    "forwarder",
-    "logistics",
-    "freight",
-    "货代",
-    "辰运通"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/chengliang1228/dsh-cyt-forwarder.git"
-  },
-  "homepage": "https://github.com/chengliang1228/dsh-cyt-forwarder#readme",
-  "bugs": {
-    "url": "https://github.com/chengliang1228/dsh-cyt-forwarder/issues"
   },
   "peerDependencies": {
     "@deepseek-ai/schemastery": "^3.18.4"
@@ -69,5 +41,39 @@
     "@deepseek-ai/schemastery": {
       "optional": true
     }
+  },
+  "dsh": {
+    "plugin": true,
+    "engines": {
+      "dsh": ">=0.3.0-rc.4"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    },
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "icon": "./assets/icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "agent",
+    "automation",
+    "freight",
+    "forwarding",
+    "货代",
+    "辰运通",
+    "agent-workspace"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chengliang1228/dsh-cyt-forwarder.git"
+  },
+  "homepage": "https://github.com/chengliang1228/dsh-cyt-forwarder#readme",
+  "bugs": {
+    "url": "https://github.com/chengliang1228/dsh-cyt-forwarder/issues"
   }
 }

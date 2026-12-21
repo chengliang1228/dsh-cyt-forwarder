@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="辰运通">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b2b6b"/>
-      <stop offset=".55" stop-color="#1d4ed8"/>
-      <stop offset="1" stop-color="#3b82f6"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
-  <rect x="10" y="24" width="17" height="11" rx="1.5" fill="#fff" opacity=".92"/>
-  <rect x="29" y="24" width="17" height="11" rx="1.5" fill="#7dd3fc"/>
-  <rect x="19.5" y="13" width="17" height="11" rx="1.5" fill="#fff" opacity=".62"/>
-  <path d="M8 46 H56" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-  <circle cx="14" cy="46" r="2.6" fill="#12b76a"/>
-  <circle cx="50" cy="46" r="2.6" fill="#7dd3fc"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2b6b"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M14 40h36M18 46h28" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M20 34l8-14 8 14z" fill="#fff"/><circle cx="44" cy="22" r="6" fill="#7dd3fc"/></svg>

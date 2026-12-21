@@ -1,6 +1,19 @@
 {
   "meta": {
-    "title": "CYT Forwarder Console",
-    "description": "Local freight-forwarding workspace for ChengyunTong. Opens from the 'CYT' capsule at the sidebar footer or the 'CYT' card in Settings. Runs the backend locally with data kept on this machine; AI uses the free gateway from dsh-our-free-model by default (install that plugin first), or DeepSeek official API when aiProvider=deepseek with DEEPSEEK_API_KEY set. Covers orders, inquiries, documents, finance and AI digital staff."
-  }
+    "title": "CYT Agent Studio",
+    "description": "Run freight-forwarding operations inside DeepSeek Harness. Every AI and agent capability uses the model already configured in Harness — no extra API setup.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": "CYT Studio",
+  "guideDesc": "Open the CYT Agent Studio: dashboard, ask, digital staff, tools, approvals.",
+  "connectFailed": "Cannot reach plugin backend",
+  "restartHint": "Restart DeepSeek Harness and retry",
+  "rpcFail": "Backend call failed",
+  "dashboard": "Dashboard",
+  "ask": "Ask",
+  "agents": "Digital staff",
+  "tools": "Toolbox",
+  "jobs": "Approvals",
+  "ops": "Order ops",
+  "settings": "Settings"
 }

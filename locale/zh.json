@@ -1,6 +1,19 @@
 {
   "meta": {
-    "title": "辰运通货代工作台",
-    "description": "辰运通本地货代工作台。从侧栏底部「辰运通」胶囊或设置页「辰运通」卡片打开。后端在本机运行，数据只存在本机；AI 默认走 dsh-our-free-model 免费网关（请先装该插件），也可在 aiProvider=deepseek 且配置 DEEPSEEK_API_KEY 时用官方 API。涵盖订单、询价、单证、财务与 AI 数字员工。"
-  }
+    "title": "辰运通 Agent 工作台",
+    "description": "在 DeepSeek Harness 内直接操作货代业务；所有 AI 与 Agent 能力使用 Harness 当前模型，无需另配 API。",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": "辰运通",
+  "guideDesc": "打开辰运通 Agent 工作台：指挥舱、智能问数、数字员工、工具箱、任务审批。",
+  "connectFailed": "连接插件后台失败",
+  "restartHint": "请重启 DeepSeek Harness 后重试",
+  "rpcFail": "后台调用失败",
+  "dashboard": "指挥舱",
+  "ask": "智能问数",
+  "agents": "数字员工",
+  "tools": "工具箱",
+  "jobs": "任务审批",
+  "ops": "订单执行",
+  "settings": "设置"
 }
