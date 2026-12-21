@@ -2,7 +2,7 @@
   "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
   "id": "dsh-cyt-forwarder",
   "name": "dsh-cyt-forwarder",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "manifestVersion": "0.15",
   "description": "辰运通 Agent 工作台 DSH 插件：完全在 DeepSeek Harness 内操作的原生界面——智能问数、数字员工、工具箱、任务审批与订单执行；AI 直接调用 Harness 已配置模型（自动回退），业务数据保存在本机 data.json。",
   "facets": {
