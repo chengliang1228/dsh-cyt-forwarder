@@ -92,3 +92,6 @@ dsh plugin --profile web add github:<你的 GitHub 用户名>/dsh-cyt-forwarder
 
 - 市场校验器要求 bundle 声明 `dsh.bundle.patch`，本插件已带 `cordis.patch.yml`；若手工拷目录，请连同 `cordis.patch.yml` 一起拷，并在 profile 的 `dsh.profile.bundles` 里登记包名。
 - 前端为本地单页应用（`backend/public/admin/index.html`），全部数据在本机 data.json；多人协作需自行部署后端到服务器（见 backend 的 Dockerfile / Caddyfile）。
+## 许可
+
+MIT © 2026 chengliang1228。允许商用、修改、分发，但须保留本许可声明；软件按“原样”提供，不附带任何担保。
