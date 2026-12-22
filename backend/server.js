@@ -3,6 +3,7 @@ const http = require('http');
 const path = require('path');
 const fs = require('fs');
 const { WebSocketServer } = require('ws');
+const crypto = require('crypto');
 const { gzipStatic, cacheControl } = require('./gzip-static');   // 静态资源 gzip + 缓存（零依赖，只压传输）
 const { data, persist, newId, genShareCode, acquireSingleInstanceLock, isShareCodeLive } = require('./store');
 
@@ -430,6 +431,13 @@ app.post('/api/auth/login', (req, res) => {
 // 探针只需要回答「活着吗」，不需要告诉匿名访客平台上有多少家企业、多少个项目。
 // 冒烟/回归断言的字段 ok / service / version / uptimeSec 全部保留（tests/smoke.test.js、
 // tests/test-ratelimit.js）；存活探针用 /healthz，就绪探针用 /ready。
+// 插件侧身份指纹：dataFp = 本实例绑定的数据文件路径 sha256 前 16 位（只暴露摘要，不暴露路径）；
+// nonce = 插件 spawn 时注入的实例令牌。缺这两个字段时插件只能确认「是 cyt-forwarder」，
+// 无法确认「是我的那个数据文件」——这正是曾经把别的实例（另一份数据集）当成自己后端的根因。
+function dataFileFingerprint() {
+  const f = process.env.DATA_FILE || path.join(__dirname, 'data.json');
+  try { return crypto.createHash('sha256').update(String(f)).digest('hex').slice(0, 16); } catch (e) { return ''; }
+}
 app.get('/api/health', (req, res) => {
   const mem = process.memoryUsage();
   res.json({
@@ -438,6 +446,8 @@ app.get('/api/health', (req, res) => {
     version: require('./package.json').version,
     uptimeSec: Math.floor(process.uptime()),
     time: Date.now(),
+    dataFp: dataFileFingerprint(),
+    nonce: process.env.CYT_PLUGIN_TOKEN || '',
     memoryMb: {
       rss: Math.round(mem.rss / 1048576),
       heapUsed: Math.round(mem.heapUsed / 1048576),
@@ -630,6 +640,32 @@ app.get('/api/projects', authUser, notify.requireModule('orders'), (req, res) =>
   let all;
   if (vis) all = Object.values(data.projects).filter(p => vis.has(p.id));
   else all = Object.values(data.projects).filter(everMember(req.user.id, null, memberIndex));
+  // 契约修复：插件 projectList 暴露 status（状态筛选）与 q（关键词），此前后端完全不读这两个
+  // 参数 → 筛选与搜索静默失效（实测 85 → 85）。补齐后与前端筛选口径一致。
+  // 状态修复：项目上的状态字段是 statusKey（status.transition 写的是 project.statusKey，
+  // 全后端没有任何一处写 project.status），此前直接比 p.status → 按状态筛选永远 0 条（实测 3 → 0）。
+  // 兼容三种输入：statusKey（CREATED）、中文名（已创建）、英文名（Created）；另保留旧数据可能存在的 p.status。
+  const qStatus = String(req.query.status || '').trim();
+  if (qStatus) {
+    const wantLower = qStatus.toLowerCase();
+    const node = Object.values(data.statusNodes || {}).find(n =>
+      String(n && n.key || '').toLowerCase() === wantLower ||
+      String(n && n.cnName || '') === qStatus ||
+      String(n && n.enName || '').toLowerCase() === wantLower);
+    const want = (node && node.key) || qStatus;
+    all = all.filter(p => {
+      // 缺省口径必须与 status.transition 一致：project.statusKey || 'CREATED' ——
+      // 新建单根本不写 statusKey，若这里按空串比，status=CREATED 会漏掉全部新建单（实测 2 → 0）。
+      const cur = p.statusKey != null ? String(p.statusKey)
+        : (p.status != null ? String(p.status) : 'CREATED');
+      return cur === want || cur.toLowerCase() === wantLower;
+    });
+  }
+  const qText = String(req.query.q || '').trim().toLowerCase();
+  // name 是订单的主显示字段（建单只收 name + customerName），漏掉它 = 按订单名搜索永远 0 条。
+  if (qText) all = all.filter(p => [p.name, p.title, p.no, p.orderNo, p.code, p.customerName, p.clientName,
+    p.destination, p.origin, p.cargoName, p.remark, p.vessel, p.containerNo]
+    .some(v => typeof v === 'string' && v.toLowerCase().includes(qText)));
   const list = all.filter(p => !p.deleted)
     .map(p => ({ ...p, roleInProject: getProjectRole(req.user.id, p.id, memberIndex) }));
   // 已删除项目 id 一并下发：否则「A 端删除、B 端仍显示」永远无法自愈
