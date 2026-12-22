@@ -37,6 +37,23 @@ function effectivePlanOf(c) {
   if (start > 0 && exp > 0) return exp > Date.now() ? c.plan : 'FREE';
   return c.certStatus === 'APPROVED' ? c.plan : 'FREE';
 }
+/**
+ * 插件侧授权档位（由插件 ensureBackend 注入 CYT_LICENSE_PLAN）。
+ * 本地部署拿不到企业认证与 company.plan，付费信号只能来自插件已验签的 licenseKey。
+ *
+ * 诚实说明（不要过度解读）：这个 env 由启动方写入，能改本机环境变量的人同样能改它 ——
+ * 所以它对「装在用户自己机器上」的后端只是**如实透传已知档位**，不是不可绕过的防线；
+ * 真正的付费闸是插件侧的 licenseKey 验签。未注入时返回 null，本文件完全走原 company.plan 逻辑。
+ */
+function licensePlanOf() {
+  const v = String(process.env.CYT_LICENSE_PLAN || '').trim().toLowerCase();
+  return v === '' ? null : v;
+}
+/** 是否由插件拉起并已带上授权档位 */
+function licenseProven() { return licensePlanOf() !== null; }
+/** 该档位是否含高级能力 */
+function licenseAllowsAdvanced() { const p = licensePlanOf(); return p !== null && p !== 'free'; }
+
 function hasAdvanced(user) {
   if (!user) return false;
   if (auth.isTruePlatformAdmin(user)) return true;
@@ -103,15 +120,19 @@ function accessGate(req, res, next) {
   const user = data.users && data.users[uid];
   if (!user || user.deleted) return next();                       // 无效凭证交给 authUser 返回 401
 
+  // 插件拉起的本地后端：档位已由插件注入，认证门槛不再重复拦（装机即身份，本地拿不到企业认证）；
+  // 独立部署（无 CYT_LICENSE_PLAN）完全沿用下面原逻辑。
+  const licProven = licenseProven();
+
   // ① 认证硬门槛
-  if (!isCertifiedEnough(user)) {
+  if (!licProven && !isCertifiedEnough(user)) {
     return res.status(403).json({ error: 'certification_required', message: '请先完成企业认证后再使用业务功能' });
   }
-  // ② 套餐硬门槛（仅高级能力）
-  if (underPrefix(path, ADVANCED_PREFIX) && !hasAdvanced(user)) {
+  // ② 套餐硬门槛（仅高级能力）：插件档位与 company.plan 任一有权限即放行
+  if (underPrefix(path, ADVANCED_PREFIX) && !licenseAllowsAdvanced() && !hasAdvanced(user)) {
     return res.status(403).json({ error: 'plan_required', message: '该功能需购买套餐或由平台管理员开通' });
   }
   return next();
 }
 
-module.exports = { accessGate, isCertifiedEnough, hasAdvanced };
+module.exports = { accessGate, isCertifiedEnough, hasAdvanced, licensePlanOf, licenseProven, licenseAllowsAdvanced };
