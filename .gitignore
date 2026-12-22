@@ -13,3 +13,6 @@ backend/attachments/
 .DS_Store
 Thumbs.db
 *.zip
+
+# 误建的字面 %SystemDrive% 目录（搜狗输入法等程序创建）
+%SystemDrive%/
