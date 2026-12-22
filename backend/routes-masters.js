@@ -29,6 +29,13 @@ module.exports = function register(app) {
     let list = Object.values(data.overseasAgents || {}).filter(a => !a.deleted);
     const qc = String(req.query.country || ''); if (qc) list = list.filter(a => a.country === qc);
     const qp = String(req.query.port || ''); if (qp) list = list.filter(a => a.port === qp);
+    // 契约修复：插件 agentList 暴露 q（代理搜索），此前后端不读 q → 搜索无效（235 → 235）。
+    const q = String(req.query.q || '').trim().toLowerCase();
+    // 注意：代理的主显示字段是 agentName（POST /api/overseas-agents 存的就是 agentName），
+    // 只搜 a.name 会漏掉全部真实记录 —— 这正是同一类「字段名想当然」的漏网之鱼。
+    if (q) list = list.filter(a => [a.agentName, a.name, a.contact, a.country, a.port, a.phone, a.email, a.wechat, a.note, a.rateCard]
+      .concat(Array.isArray(a.services) ? a.services : [])
+      .some(v => typeof v === 'string' && v.toLowerCase().includes(q)));
     list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     res.json({
       agents: list,
@@ -109,6 +116,11 @@ module.exports = function register(app) {
     let list = Object.values(data.ports || {}).filter(p => !p.deleted);
     const qt = String(req.query.type || ''); if (qt) list = list.filter(p => p.type === qt);
     const qc = String(req.query.country || ''); if (qc) list = list.filter(p => p.country === qc);
+    // 契约修复：插件 portList 暴露 q（港口搜索），此前后端根本不读 q → 关键词被静默丢弃，
+    // 实测输入不存在的关键词返回条数不变（162 → 162）。现按中英文名 + 港口代码模糊匹配。
+    const q = String(req.query.q || '').trim().toLowerCase();
+    if (q) list = list.filter(p => [p.name, p.nameEn, p.englishName, p.cnName, p.code, p.country, p.remark, p.note]
+      .some(v => typeof v === 'string' && v.toLowerCase().includes(q)));
     list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     res.json({
       ports: list,
