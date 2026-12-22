@@ -18,22 +18,22 @@
     {
       "name": "dsh-cyt-forwarder.process.spawn",
       "scope": "subprocess",
-      "reason": "以子进程方式启动辰运通后端（backend/server.js），静默监听 127.0.0.1 端口。"
+      "reason": "按需拉起本机业务引擎（安装包内含 backend 时）；已设置「服务器地址 serverUrl」的远程模式不会创建任何子进程。"
     },
     {
       "name": "dsh-cyt-forwarder.fs.read",
       "scope": "filesystem-read",
-      "reason": "读取已安装的辰运通后端源码与插件设置（settings.json），均不外发。"
+      "reason": "读取插件设置 settings.json、授权状态与（仅本地模式）本机业务引擎源码；内容不外发。"
     },
     {
       "name": "dsh-cyt-forwarder.fs.write",
       "scope": "dsh-home",
-      "reason": "在插件数据目录写入业务数据库 data.json、插件状态与记忆（仅本机使用）。"
+      "reason": "在插件数据目录写入 settings.json、授权状态与记忆；本地模式另写业务数据 data.json 与数据目录密钥。"
     },
     {
       "name": "dsh-cyt-forwarder.network",
       "scope": "network",
-      "reason": "只监听并访问 127.0.0.1 的本机业务引擎；模型调用由 Harness 自身的 llm 服务完成，插件不持有任何 API Key。"
+      "reason": "本地模式只访问 127.0.0.1 的业务引擎；远程模式访问用户在「设置 → 服务器地址」配置的 http(s) 服务端（接口契约见 PROTOCOL.md）。模型调用由 Harness 自身 llm 服务完成，插件不持有任何 API Key。"
     }
   ],
   "contributes": {
@@ -43,12 +43,12 @@
       {
         "icon": "./assets/icon.svg",
         "title": "辰运通货代工作台",
-        "description": "本地运行的辰运通货代后端：订单、询价、财务、单证、AI 数字员工与自动执行引擎；数据保存在本机，AI 默认走免费模型网关。"
+        "description": "辰运通货代工作台客户端：订单、询价、财务、单证、AI 数字员工与自动执行引擎。本仓库只发布客户端与协议（PROTOCOL.md）；业务引擎可本地随包运行，也可连接自建服务端。"
       }
     ]
   },
   "subscriptions": [],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "compat": {
     "hosts": [
       "dsh-tui",
