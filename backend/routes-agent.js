@@ -1109,12 +1109,20 @@ footer{border-top:1px solid #e3e8ee;margin-top:56px;padding:22px 0;color:#66727f
     res.json(trustscore.computeForCompany(cid, { includeSamples: req.query.samples === '1' }));
   });
   app.get('/api/open/v1/carrier-reliability', (req, res) => {
+    // 契约修复：插件把 providerId 声明为「车队 ID」必填参数，但本端点此前**完全不读任何参数**
+    // ——无论传什么都返回同一份全量快照，参数是纯装饰；且这份数据实为「船司/联盟准班率」而非车队。
+    // 现支持按船司代号/名称筛选（providerId 或 q），并修正语义。
+    const q = String((req.query && (req.query.providerId || req.query.q)) || '').trim().toLowerCase();
+    let carriers = trustscore.CARRIER_RELIABILITY;
+    if (q) carriers = carriers.filter(c => [c && c.key, c && c.name]
+      .some(v => typeof v === 'string' && v.toLowerCase().includes(q)));
     res.json({
       asOf: trustscore.CARRIER_RELIABILITY_AS_OF,
       unit: 'percent',
       source: 'Sea-Intelligence Global Liner Performance #178 (2026-04/05) 公开报道整理',
       note: '外部快照数据，会过期；用于判断某票货所配船司/联盟的准班水平。',
-      carriers: trustscore.CARRIER_RELIABILITY
+      query: q || null,
+      carriers
     });
   });
 
