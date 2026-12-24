@@ -1,12 +1,12 @@
 # PROTOCOL.md — 辰运通客户端 ↔ 服务端接口契约
 
-版本：0.6.2 ｜ 状态：稳定 ｜ 适用仓库：dsh-cyt-forwarder（客户端）
+版本：0.7.0 ｜ 状态：稳定 ｜ 适用仓库：dsh-cyt-forwarder（客户端）
 
 ## 0. 这份文档是什么
 
 本仓库从 0.6.1 起只发布「客户端 + 协议」：
 
-- **客户端** = `lib/index.js`（宿主入口、111 个 Agent 工具、RPC、授权校验）+ `lib/client.js`（10 页工作台面板）。
+- **客户端** = `lib/index.js`（宿主入口、117 个白名单业务工具、RPC、授权校验）+ `lib/client.js`（内嵌网页端完整界面 + 设置/授权/诊断辅助页）。
 - **协议** = 本文档描述的 HTTP/JSON 契约。
 - **服务端实现**（原 `backend/`，约 170 个文件）已迁出本仓库，放在私有目录 `../dsh-cyt-forwarder-server/`，不随 GitHub 发布。
 
@@ -133,7 +133,7 @@
 
 ## 10. 版本与兼容
 
-- 客户端与服务端同版本发布（当前 0.6.2），握手以 `GET /api/health` 的 `ok` + `service` 为准。
+- 客户端与服务端同版本发布（当前 0.7.0），握手以 `GET /api/health` 的 `ok` + `service` 为准；`POST /api/harness/ask` 支持 `mode:'agent'` 与 `capabilities:['computer-use']`。
 - 兼容承诺：同一 minor 版本内不删除、不改名已有响应字段；新增字段客户端必须可忽略。
 - 破坏性变更（改字段语义、改错误码、改鉴权口径）必须升 minor 并同步更新本文档。
 
