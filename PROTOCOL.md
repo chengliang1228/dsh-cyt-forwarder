@@ -1,6 +1,6 @@
 # PROTOCOL.md — 辰运通客户端 ↔ 服务端接口契约
 
-版本：0.7.0 ｜ 状态：稳定 ｜ 适用仓库：dsh-cyt-forwarder（客户端）
+版本：0.8.0 ｜ 状态：稳定 ｜ 适用仓库：dsh-cyt-forwarder（客户端）
 
 ## 0. 这份文档是什么
 
@@ -133,7 +133,7 @@
 
 ## 10. 版本与兼容
 
-- 客户端与服务端同版本发布（当前 0.7.0），握手以 `GET /api/health` 的 `ok` + `service` 为准；`POST /api/harness/ask` 支持 `mode:'agent'` 与 `capabilities:['computer-use']`。
+- 客户端与服务端同版本发布（当前 0.8.0），握手以 `GET /api/health` 的 `ok` + `service` 为准；`POST /api/harness/ask` 支持 `mode:'agent'` 与 `capabilities:['computer-use']`。
 - 兼容承诺：同一 minor 版本内不删除、不改名已有响应字段；新增字段客户端必须可忽略。
 - 破坏性变更（改字段语义、改错误码、改鉴权口径）必须升 minor 并同步更新本文档。
 
