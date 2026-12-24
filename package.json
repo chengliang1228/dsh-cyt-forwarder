@@ -1,7 +1,7 @@
 {
   "name": "dsh-cyt-forwarder",
-  "version": "0.6.2",
-  "description": "辰运通 Agent 工作台 DSH 插件（v0.6.2）：完全在 DeepSeek Harness 内嵌的原生 10 页工作台——指挥舱、智能问数、数字员工、工具箱、业务管理、多方协同、任务审批、订单执行、设置；AI 直接调用 Harness 已配置模型（密钥失效自动回退）。本仓库只含「客户端 + 协议」：本地模式使用随包业务引擎，远程模式连接服务端（见 PROTOCOL.md）。",
+  "version": "0.7.0",
+  "description": "辰运通 Agent 工作台 DSH 插件（v0.7.0）：以网页端完整界面为唯一业务 UI，通过 DSH Agent 执行桥（ctx.agents）让 Harness 模型与电脑操作能力直接服务货代业务；保留网页端所有功能、点击与弹窗。本仓库只含「客户端 + 协议」，本地/远程模式见 PROTOCOL.md。",
   "main": "lib/index.js",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
