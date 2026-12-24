@@ -1,7 +1,7 @@
 {
   "name": "dsh-cyt-forwarder",
-  "version": "0.7.0",
-  "description": "辰运通 Agent 工作台 DSH 插件（v0.7.0）：以网页端完整界面为唯一业务 UI，通过 DSH Agent 执行桥（ctx.agents）让 Harness 模型与电脑操作能力直接服务货代业务；保留网页端所有功能、点击与弹窗。本仓库只含「客户端 + 协议」，本地/远程模式见 PROTOCOL.md。",
+  "version": "0.8.0",
+  "description": "辰运通 Agent 工作台 DSH 插件（v0.8.0）：以网页端完整界面为唯一业务 UI，通过 DSH Agent 执行桥（ctx.agents）让 Harness 模型与电脑操作能力直接服务货代业务；保留网页端所有功能、点击与弹窗。本仓库只含「客户端 + 协议」，本地/远程模式见 PROTOCOL.md。",
   "main": "lib/index.js",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
