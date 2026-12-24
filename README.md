@@ -1,6 +1,6 @@
 # dsh-cyt-forwarder（辰运通 Agent 工作台）
 
-在 DeepSeek Harness 内嵌辰运通网页端完整界面（唯一业务 UI），并通过 DSH Agent 执行桥让 Harness 模型与电脑操作能力直接服务业务（v0.7.0）。
+在 DeepSeek Harness 内嵌辰运通网页端完整界面（唯一业务 UI），并通过 DSH Agent 执行桥让 Harness 模型与电脑操作能力直接服务业务（v0.8.0）。
 
 > **本仓库只发布「客户端 + 协议」。** 业务引擎（原 `backend/`，约 170 个文件）已迁出到私有目录
 > `../dsh-cyt-forwarder-server/`，不随 GitHub 发布。客户端与服务端之间的一切约定见 **[PROTOCOL.md](PROTOCOL.md)**
@@ -60,6 +60,15 @@ PORT=3100 node server.js
 - 从插件市场安装 `dsh-cyt-forwarder`（awesome-dsh-plugin 已收录）；或
 - 本地目录安装：「插件 → 添加插件 → 本地目录」选择本目录，或由 Agent 用 `plugin_manager` 安装。
 - 从 0.2.x 升级直接覆盖安装即可，数据文件、端口与密钥均沿用原文件。
+
+## 0.7.0 → 0.8.0 变化（全面测试修复 + 极致体验）
+
+- 新增「一键体检」「一键连接 / 保存并连接」与宿主 `diagnose / quickConnect / toolSearch` RPC
+- 修复 P0 明文口令回显、原型键污染、SSE 长块截断与尾帧丢失、必填参数静默兜底
+- 工具箱/业务管理新增跨章节搜索、必填校验、boolean 下拉、记住参数、一键复制 JSON
+- 问数/数字员工/协同/审批/授权/设置页全面易用性优化；侧栏图标换成网页端同款 logo
+- README 明确 SaaS 数据归属与注册后 1 个月试用；新增 `docs/API与支付OCR配置步骤.md`
+- 详见 [CHANGELOG.md](CHANGELOG.md)
 
 ## 0.6.2 → 0.7.0 变化（方案 A：网页端唯一 UI + DSH Agent 执行桥）
 
