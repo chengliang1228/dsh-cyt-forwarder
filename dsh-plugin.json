@@ -2,7 +2,7 @@
   "$schema": "https://dsh.community/schemas/dsh-plugin-0.15.json",
   "id": "dsh-cyt-forwarder",
   "name": "dsh-cyt-forwarder",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "manifestVersion": "0.15",
   "description": "辰运通 Agent 工作台 DSH 插件：网页端完整界面为唯一业务 UI，Agent 任务由真实 DSH Agent（Harness 模型 + 电脑操作）执行；本地模式数据在本机 data.json，远程模式直连服务端。",
   "facets": {
